@@ -104,7 +104,7 @@ async function build() {
     const tall = Math.max(...cities.flat().map((b) => b.height));
     // stand far enough back that the whole city and its name fit, on wide and tall screens
     const radius = Math.hypot(width / 2, (tall + 6) / 2);
-    const distance = (radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2))) / Math.min(1, camera.aspect * 1.15);
+    const distance = (radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2))) / Math.min(1, camera.aspect);
     controls.target.set(0, (tall + 2) / 2, 0);
     camera.position.set(0.5, 0.45, 0.75).normalize().multiplyScalar(distance).add(controls.target);
     $("info").replaceChildren(...cities.map((b, i) => {
